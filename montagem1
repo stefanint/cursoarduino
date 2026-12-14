@@ -1,0 +1,35 @@
+*Montagem:*
+- LED Vermelho > pino *12* + resistor 220Ω > GND
+- LED Amarelo > pino *11* + resistor 220Ω > GND
+- LED Verde > pino *10* + resistor 220Ω > GND
+
+*Versão 1 - Código-base completo - para o 1º commit*
+// Semáforo — versão 1
+const int VERMELHO = 12;
+const int AMARELO = 11;
+const int VERDE = 10;
+
+void setup() {
+  pinMode(VERMELHO, OUTPUT);
+  pinMode(AMARELO, OUTPUT);
+  pinMode(VERDE, OUTPUT);
+}
+
+void loop() {
+  // Fase verde: carros seguem - 4s
+  digitalWrite(VERDE, HIGH);
+  digitalWrite(AMARELO, LOW);
+  digitalWrite(VERMELHO, LOW);
+  delay(4000);
+  digitalWrite(VERDE, LOW);
+
+  // Fase amarela: atenção - 2s
+  digitalWrite(AMARELO, HIGH);
+  delay(2000);
+  digitalWrite(AMARELO, LOW);
+
+  // Fase vermelha: carros param - 5s
+  digitalWrite(VERMELHO, HIGH);
+  delay(5000);
+  digitalWrite(VERMELHO, LOW);
+}
